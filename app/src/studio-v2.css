@@ -1,0 +1,930 @@
+/* =====================================================================
+   ATELIER 2.1 — Calibrated Neutral Pro NLE & Darkroom Layer
+   Principles: Neutral matte chrome, restrained accents, desaturated tracks
+   ===================================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 14px;
+  padding: 6px 13px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  z-index: 250;
+}
+
+/* Native 38px NLE App Bar */
+.topbar {
+  height: 38px;
+  padding: 0 144px 0 12px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--gutter-black);
+}
+
+.brand {
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.brand-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--playhead-red);
+  flex-shrink: 0;
+}
+
+.brand-ver {
+  font-size: 9.5px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  transition: background 0.12s, color 0.12s;
+}
+
+.menu-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Restrained Flat Buttons & Segmented Controls */
+.flat-btn {
+  height: 25px;
+  border-radius: 3px;
+  padding: 0 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.flat-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.flat-btn.primary,
+.flat-btn.export-cta {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-text);
+  font-weight: 600;
+}
+
+.flat-btn.primary:hover:not(:disabled),
+.flat-btn.export-cta:hover:not(:disabled) {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-bg-hover);
+}
+
+.flat-seg-group {
+  background: var(--bg-well);
+  border-color: var(--border-subtle);
+  border-radius: 3px;
+}
+
+.flat-seg-btn.active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.flat-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 3px;
+}
+
+.flat-tool-btn.active {
+  background: var(--bg-active);
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+/* Right Inspector Dock Tabs (DaVinci / Pr matte hairline) */
+.dock-tab {
+  color: var(--text-muted);
+}
+
+.dock-tab.active {
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  font-weight: 600;
+}
+
+.dock-tab.active::before,
+.dock-tab.active::after {
+  background: var(--accent);
+}
+
+/* Left 6-Tab Studio Navigation Bar (Restrained Monochrome + Thin Accent Bar) */
+.capcut-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: var(--bg-well);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 4px 4px 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.capcut-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px 7px;
+  border: none;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.12s, background 0.12s;
+}
+
+.capcut-nav-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.capcut-nav-btn.active {
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  font-weight: 600;
+}
+
+.capcut-nav-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Transitions Catalog Grid (DaVinci Resolve Style Neutral Luminance Diagrams) */
+.trans-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.trans-card {
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.trans-card:hover {
+  border-color: var(--border-focus);
+  background: var(--bg-elevated);
+}
+
+.trans-card-thumb {
+  height: 42px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.trans-card-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.trans-card-desc {
+  font-size: 9.5px;
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--text-muted);
+}
+
+/* Transition Seam Inspector (Right Dock) */
+.trans-seam-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+}
+
+.trans-clip-pill {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.trans-arrow {
+  color: var(--text-muted);
+}
+
+.trans-insp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.trans-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-well);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.trans-mini-card:hover {
+  border-color: var(--border-mid);
+  color: var(--text-primary);
+}
+
+.trans-mini-card.active {
+  border-color: var(--border-focus);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.trans-mini-preview {
+  height: 26px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.trans-mini-preview.none-bg {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.full-w {
+  width: 100%;
+}
+
+.accent-icon {
+  color: var(--text-secondary);
+}
+
+/* Premiere Pro / DaVinci Scrubby Numeric Readout */
+.scrubby-val {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-scrubby);
+  cursor: ew-resize;
+  padding: 0 4px;
+  border-radius: 2px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  transition: background 0.12s;
+}
+
+.scrubby-val:hover {
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent-scrubby);
+}
+
+.scrubby-input {
+  width: 58px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 2px;
+  border: 1px solid var(--border-focus);
+  background: var(--bg-well);
+  color: var(--text-primary);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  text-align: right;
+  outline: none;
+  user-select: text;
+}
+
+.speed-pill-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.speed-pill-row .mini-btn {
+  padding: 4px 2px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+}
+
+.mini-btn.active {
+  border-color: var(--border-focus);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Calibrated Darkroom Viewer & Direct Canvas Drag */
+.viewer-badge {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.monitor-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.monitor-layer.incoming {
+  z-index: 2;
+}
+
+.monitor-subtitle {
+  cursor: ns-resize;
+  pointer-events: auto;
+  z-index: 8;
+  transition: outline-color 0.12s;
+}
+
+.monitor-subtitle:hover {
+  outline: 1px dashed rgba(255, 255, 255, 0.55);
+  outline-offset: 4px;
+}
+
+.monitor-subtitle.selected,
+.monitor-subtitle.dragging {
+  outline: 1.5px solid var(--accent-bright);
+  outline-offset: 4px;
+}
+
+.canvas-center-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--snap-guide);
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* DaVinci Resolve / Premiere Pro Precision Transport Bar */
+.transport-bar {
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  gap: 12px;
+}
+
+.transport-left,
+.transport-center,
+.transport-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.transport-left {
+  min-width: 155px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+
+.transport-right {
+  min-width: 155px;
+  justify-content: flex-end;
+}
+
+.tc-cur {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tc-sep {
+  color: var(--text-muted);
+  margin: 0 2px;
+}
+
+.tc-tot {
+  color: var(--text-muted);
+}
+
+.tc-speed-badge {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--track-sub-pill-bg);
+  color: var(--track-sub-pill-fg);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tr-btn {
+  width: 26px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.tr-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tr-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.tr-btn.muted {
+  color: var(--playhead-red);
+}
+
+/* DaVinci/Pr Style Matte Monochrome Play Button (Zero Neon!) */
+.tr-btn.play {
+  width: 32px;
+  height: 24px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-mid);
+  color: var(--text-primary);
+}
+
+.tr-btn.play:hover:not(:disabled) {
+  background: var(--bg-active);
+  border-color: var(--border-focus);
+  color: #ffffff;
+}
+
+.aspect-readout {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+}
+
+/* High-Density Timeline Toolbar */
+.timeline-toolbar {
+  height: 32px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tl-tool-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 1px;
+  gap: 1px;
+}
+
+.tl-icon-btn {
+  width: 24px;
+  height: 22px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.tl-icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tl-icon-btn.active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+.tl-icon-btn.active.razor {
+  background: rgba(217, 67, 72, 0.22);
+  color: #f07b7f;
+}
+
+.tl-icon-btn.danger:hover:not(:disabled) {
+  background: rgba(217, 67, 72, 0.18);
+  color: #f07b7f;
+}
+
+.tl-icon-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.tl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 3px;
+}
+
+.tl-btn.accent-sub {
+  color: var(--track-sub-pill-fg);
+}
+
+.tl-btn.accent-sub:hover:not(:disabled) {
+  background: var(--track-sub-pill-bg);
+  color: var(--text-primary);
+}
+
+/* Desaturated Pro-NLE Track Headers */
+.track-headers {
+  width: 72px;
+}
+
+.track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7px;
+}
+
+.track-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: ui-monospace, Consolas, monospace;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.track-pill.sub {
+  background: var(--track-sub-pill-bg);
+  color: var(--track-sub-pill-fg);
+}
+
+.track-pill.vid {
+  background: var(--track-vid-pill-bg);
+  color: var(--track-vid-pill-fg);
+}
+
+.track-pill.aud {
+  background: var(--track-aud-pill-bg);
+  color: var(--track-aud-pill-fg);
+}
+
+.track-ctrl-btn {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.track-ctrl-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.track-ctrl-btn.off {
+  color: var(--playhead-red);
+}
+
+.track-muted {
+  opacity: 0.38;
+}
+
+/* Desaturated Filmstrip Video Clips, Trim Handles & Seam Transitions */
+.timeline-canvas.razor-mode .clip-block {
+  cursor: crosshair;
+}
+
+.clip-block {
+  border-radius: 3px;
+  border: 1px solid var(--track-vid-border);
+  background: var(--track-vid-bg);
+  box-shadow: inset 0 2px 0 var(--track-vid-top);
+}
+
+.clip-block.selected {
+  border-color: #f4f4f6;
+  box-shadow: 0 0 0 1px #f4f4f6;
+}
+
+.clip-block.dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+.clip-video-strip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.clip-video-strip img {
+  flex: 1 0 auto;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.clip-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.clip-flag.speed {
+  background: var(--track-vid-pill-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.clip-flag.lut {
+  background: var(--track-sub-pill-bg);
+  color: var(--track-sub-pill-fg);
+}
+
+/* Precision Edge Trim Handles */
+.edge-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: ew-resize;
+  z-index: 6;
+  transition: background 0.12s;
+}
+
+.edge-handle.left {
+  left: 0;
+  border-radius: 2px 0 0 2px;
+}
+
+.edge-handle.right {
+  right: 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.edge-handle:hover,
+.clip-block.selected .edge-handle.clip-trim:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.clip-block.selected .edge-handle.clip-trim::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 2px;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: #ffffff;
+}
+
+.sub-block {
+  border-radius: 3px;
+  background: var(--track-sub-bg);
+  border: 1px solid var(--track-sub-border);
+}
+
+.sub-block.selected {
+  border-color: var(--track-sub-pill-fg);
+  box-shadow: 0 0 0 1px var(--track-sub-pill-fg);
+}
+
+.sub-block .edge-handle:hover {
+  background: var(--track-sub-border);
+}
+
+/* Restrained Seam Transition Badge */
+.seam-trans-btn {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 19px;
+  height: 19px;
+  border-radius: 3px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-header);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 8;
+  opacity: 0.78;
+  transition: all 0.12s ease;
+}
+
+.seam-trans-btn:hover {
+  opacity: 1;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.seam-trans-btn.has-trans {
+  opacity: 1;
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-text);
+}
+
+.seam-trans-btn.active {
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+/* Muted Sage/Teal Audio Track + Volume Baseline */
+.audio-block {
+  border-radius: 3px;
+  border: 1px solid var(--track-aud-border);
+  background: var(--track-aud-bg);
+}
+
+.audio-block.selected {
+  border-color: var(--track-aud-pill-fg);
+  box-shadow: 0 0 0 1px var(--track-aud-pill-fg);
+}
+
+.audio-block .wave-bar {
+  background: linear-gradient(180deg, var(--track-aud-wave-top), var(--track-aud-wave-bot));
+}
+
+.audio-vol-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Guides: Magnetic Snap, Razor Cut, Reorder Drop */
+.snap-guide-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--snap-guide);
+  pointer-events: none;
+  z-index: 22;
+}
+
+.razor-guide-line {
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  width: 0;
+  border-left: 1.5px dashed var(--playhead-red);
+  pointer-events: none;
+  z-index: 21;
+}
+
+.reorder-drop-line {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2.5px;
+  background: var(--text-primary);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 19;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--track-aud-wave-top);
+  margin-right: 4px;
+}
+
+.progress-fill {
+  background: var(--cta-bg);
+}
+
+/* Photo Retouch Darkroom Controls (Lightroom / Capture One Style) */
+.retouch-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-well);
+}
+
+.retouch-quickbar .flat-tool-btn {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+
+.retouch-quickbar .flat-tool-btn:last-child {
+  flex: 0 0 auto;
+  padding: 0 7px;
+}
+
+input[type='range'].slider-tint {
+  background: linear-gradient(90deg, #3f8f66 0%, #63636a 50%, #b5548b 100%);
+}
+
+.geo-btn-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.geo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 2px;
+  font-size: 10px;
+}
+
+.geo-pan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}

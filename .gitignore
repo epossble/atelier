@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules/
+app/node_modules/
+app/dist/
+app/dist-ssr/
+
+# Packaged binaries (upload via GitHub Releases instead of git commits)
+release/
+*.exe
+*.zip
+
+# Logs & local editor temp files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Local private planning, bug logs & launch drafts
+BUG日志.md
+项目构想与MVP规划.md
+发布指南与文案_*.md

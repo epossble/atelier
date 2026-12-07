@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* ATELIER Calibrated Neutral Darkroom Palette — zero blue cast, matte charcoal */
+  --gutter-black: #111113;
+  --bg-viewer: #141416;
+  --bg-panel: #1d1d20;
+  --bg-header: #242428;
+  --bg-well: #161619;
+  --bg-elevated: #2a2a2f;
+  --bg-hover: #333339;
+  --bg-active: #3c3c44;
+
+  --border-subtle: #28282d;
+  --border-mid: #35353c;
+  --border-focus: #a1a1aa;
+
+  --text-primary: #e6e6e8;
+  --text-secondary: #a0a0a6;
+  --text-muted: #6e6e75;
+
+  /* Restrained studio accents */
+  --accent: #d8d8de;
+  --accent-bright: #f4f4f6;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --accent-scrubby: #d9825b;
+  --cta-bg: #e4e4e7;
+  --cta-bg-hover: #f4f4f5;
+  --cta-text: #111113;
+
+  --playhead-red: #d94348;
+  --snap-guide: #e2b857;
+
+  /* Desaturated pro-NLE track palette (never competes with footage) */
+  --track-vid-bg: #26313d;
+  --track-vid-border: #3d5268;
+  --track-vid-top: #5c7a99;
+  --track-vid-pill-bg: rgba(92, 122, 153, 0.22);
+  --track-vid-pill-fg: #9eb7d1;
+
+  --track-aud-bg: #1e312b;
+  --track-aud-border: #345c50;
+  --track-aud-wave-top: #5fa08c;
+  --track-aud-wave-bot: #2e594c;
+  --track-aud-pill-bg: rgba(95, 160, 140, 0.2);
+  --track-aud-pill-fg: #8bc4b2;
+
+  --track-sub-bg: rgba(154, 114, 62, 0.22);
+  --track-sub-border: rgba(186, 142, 82, 0.55);
+  --track-sub-pill-bg: rgba(186, 142, 82, 0.2);
+  --track-sub-pill-fg: #d6b27c;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--gutter-black);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Calibrated Precision Darkroom Faders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--border-mid);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+  background: #d8d8dc;
+  border: 1px solid #0e0e10;
+  transition: background 0.1s, transform 0.1s;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+input[type='range'].slider-exp {
+  background: linear-gradient(90deg, #121214 0%, #5e5e66 50%, #dcdce0 100%);
+}
+
+input[type='range'].slider-contrast {
+  background: linear-gradient(90deg, #2a2a2e 0%, #73737a 50%, #e4e4e7 100%);
+}
+
+input[type='range'].slider-sat {
+  background: linear-gradient(90deg, #424247 0%, #8a6e4f 58%, #b8683a 100%);
+}
+
+input[type='range'].slider-warmth {
+  background: linear-gradient(90deg, #3b6ea5 0%, #63636a 50%, #c9833a 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-mid);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
